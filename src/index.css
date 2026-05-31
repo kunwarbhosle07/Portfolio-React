@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-dark-bg: #030014;
+  --color-dark-card: rgba(10, 10, 25, 0.5);
+  --color-cyan-glow: #00f3ff;
+  --color-purple-glow: #bd00ff;
+  --color-pink-glow: #ff007a;
+  
+  --font-display: "Outfit", "Inter", sans-serif;
+  --font-mono: "Fira Code", monospace;
+  
+  --animate-pulse-glow: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-border-flow: border-flow 4s linear infinite;
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 0.6;
+      filter: drop-shadow(0 0 5px rgba(0, 243, 255, 0.5));
+    }
+    50% {
+      opacity: 1;
+      filter: drop-shadow(0 0 15px rgba(0, 243, 255, 0.8)) drop-shadow(0 0 25px rgba(189, 0, 255, 0.6));
+    }
+  }
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(2deg);
+    }
+  }
+  @keyframes border-flow {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+}
+
+/* Custom Base Layer */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #03000c;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  body {
+    background-color: #03000c;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Custom Neon Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #020008;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00f3ff, #bd00ff);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #bd00ff, #ff007a);
+  }
+}
+
+/* Glassmorphism Styles */
+.glass {
+  background: rgba(6, 6, 20, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glass-navbar {
+  background: rgba(3, 0, 12, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(12, 12, 32, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 243, 255, 0.25);
+  box-shadow: 0 10px 40px rgba(0, 243, 255, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Neon utilities */
+.text-neon-cyan {
+  color: #00f3ff;
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+.text-neon-purple {
+  color: #bd00ff;
+  text-shadow: 0 0 10px rgba(189, 0, 255, 0.5);
+}
+
+.text-neon-pink {
+  color: #ff007a;
+  text-shadow: 0 0 10px rgba(255, 0, 122, 0.5);
+}
+
+.bg-grid-pattern {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+}
+
+.neon-glow-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.neon-glow-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.neon-glow-btn:hover::before {
+  left: 100%;
+}
+
+/* Custom cursor styling removed to allow default system pointer */
